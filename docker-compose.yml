@@ -1,0 +1,25 @@
+services:
+  php:
+    build: ./docker/php
+    container_name: StudyMindExchange-Frontend
+    volumes:
+      - ./:/var/www/html:delegated
+    ports:
+      - "8080:80"
+    depends_on:
+      - mysql
+
+  mysql:
+    image: mysql:latest
+    container_name: StudyMindExchange-Database
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: yourStrong(!)Password
+      MYSQL_DATABASE: StudyMindExchange
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  mysql_data:
