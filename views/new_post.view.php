@@ -24,11 +24,11 @@ use Models\Topic;
     </div>
     <div>
         <label class="block text-sm">Betreff</label>
-        <input name="subject" required class="mt-1 w-full border rounded p-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
+        <input name="subject" required maxlength="255" class="mt-1 w-full border rounded p-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
     </div>
     <div>
         <label class="block text-sm">Text</label>
-        <textarea name="text" required rows="8" class="mt-1 w-full border rounded p-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"></textarea>
+        <textarea name="text" required maxlength="10000" rows="8" class="mt-1 w-full border rounded p-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"></textarea>
     </div>
     <button class="px-4 py-2 rounded bg-blue-600 text-white">Veröffentlichen</button>
 </form>
