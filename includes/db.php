@@ -8,11 +8,15 @@ function db(): PDO
         return $pdo;
     }
 
-    $config = require __DIR__ . '/config.php';
-    $db = $config['db'];
+    $dbHost = $_ENV['DB_HOST'] ?? 'mysql';
+    $dbPort = $_ENV['DB_PORT'] ?? 3306;
+    $dbName = $_ENV['DB_NAME'] ?? 'StudyMindExchange';
+    $dbUser = $_ENV['DB_USER'] ?? 'root';
+    $dbPass = $_ENV['DB_PASS'] ?? '';
+    $dbCharset = $_ENV['DB_CHARSET'] ?? 'utf8mb4';
 
     $dsn = sprintf('mysql:host=%s;port=%d;dbname=%s;charset=%s',
-        $db['host'], $db['port'], $db['dbname'], $db['charset']
+        $dbHost, $dbPort, $dbName, $dbCharset
     );
 
     $options = [
@@ -21,6 +25,6 @@ function db(): PDO
         PDO::ATTR_EMULATE_PREPARES => false,
     ];
 
-    $pdo = new PDO($dsn, $db['user'], $db['pass'], $options);
+    $pdo = new PDO($dsn, $dbUser, $dbPass, $options);
     return $pdo;
 }
