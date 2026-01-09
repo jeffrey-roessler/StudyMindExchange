@@ -66,7 +66,7 @@ $user = current_user();
         <h3 class="text-lg font-semibold mb-2">Kommentar schreiben</h3>
         <form method="post" action="/post/<?= $post->id ?>/comment" class="space-y-3">
             <?= csrf_field(); ?>
-            <textarea name="comment" rows="5" required class="w-full border rounded p-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"></textarea>
+            <textarea name="comment" rows="5" required maxlength="5000" class="w-full border rounded p-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"></textarea>
             <button class="px-4 py-2 rounded bg-blue-600 text-white">Absenden</button>
         </form>
     </section>
