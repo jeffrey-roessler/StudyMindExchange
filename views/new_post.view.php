@@ -24,7 +24,7 @@ use Models\Topic;
     </div>
     <div>
         <label class="block text-sm">Betreff</label>
-        <input name="subject" required maxlength="255" class="mt-1 w-full border rounded p-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
+        <input name="subject" required maxlength="200" class="mt-1 w-full border rounded p-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
     </div>
     <div>
         <label class="block text-sm">Text</label>
