@@ -10,8 +10,8 @@ $user = current_user();
 ?>
 <article class="bg-white border rounded p-4 mb-6">
     <div class="text-sm text-gray-600">Thema: <?= escape($post->topicName) ?></div>
-    <h1 class="text-2xl font-semibold"><?= escape($post->subject) ?></h1>
-    <div class="prose max-w-none my-3 whitespace-pre-wrap"><?= escape($post->text) ?></div>
+    <h1 class="text-2xl font-semibold break-words"><?= escape($post->subject) ?></h1>
+    <div class="prose max-w-none my-3 whitespace-pre-wrap break-words"><?= escape($post->text) ?></div>
     <div class="text-sm text-gray-600">von <?= escape($post->authorName) ?> am <?= escape($post->createdAt) ?></div>
     <div class="mt-3 flex items-center gap-3">
         <?php if ($user && $user->id !== $post->userId): ?>
@@ -31,7 +31,7 @@ $user = current_user();
     <?php endif; ?>
     <?php foreach ($post->comments as $c): ?>
         <div class="bg-white border rounded p-3 mb-3">
-            <div class="whitespace-pre-wrap"><?= escape($c->text) ?></div>
+            <div class="whitespace-pre-wrap break-words"><?= escape($c->text) ?></div>
             <div class="text-sm text-gray-500 mt-1">von <?= escape($c->authorName) ?> am <?= escape($c->createdAt) ?></div>
             <div class="mt-2 flex items-center gap-3 text-sm">
                 <?php if ($user && $user->id !== $c->userId): ?>
