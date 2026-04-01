@@ -7,7 +7,7 @@ A PHP-based community forum where students can exchange ideas, ask questions, an
 - **User Accounts** – Register, log in, and log out securely
 - **Topics** – Posts are organised by topics (e.g. *Allgemein*, *Programmieren*, *Prüfungsvorbereitung*)
 - **Posts** – Authenticated users can create posts with a subject and body text
-- **Comments** – Readers can comment on any post
+- **Comments** – Logged-in users can comment on any post
 - **Likes** – Posts and comments can be liked/unliked by logged-in users
 - **Comment Reports** – Users can report inappropriate comments
 - **Filter** – The home page supports live keyword filtering of posts
@@ -18,7 +18,7 @@ A PHP-based community forum where students can exchange ideas, ask questions, an
 | Layer | Technology |
 |-------|-----------|
 | Backend | PHP 8.4 |
-| Database | MySQL 8+ |
+| Database | MySQL (Docker image: `mysql:latest`) |
 | Frontend | HTML, [Tailwind CSS](https://tailwindcss.com/) (CDN) |
 | Web Server | Apache 2 (mod_rewrite) |
 | Containerisation | Docker / Docker Compose |
@@ -85,7 +85,9 @@ StudyMindExchange/
    cp .env.example .env
    ```
 
-   Edit `.env` and set a strong password for `DB_PASS` and `MYSQL_ROOT_PASSWORD`.
+   Edit `.env` and set a strong password for `DB_PASS` and `MYSQL_ROOT_PASSWORD`.  
+   If you keep the default `DB_USER=root`, **`DB_PASS` must be identical to `MYSQL_ROOT_PASSWORD`**, because the app logs in as root using `DB_USER`/`DB_PASS` while the MySQL container configures the root password from `MYSQL_ROOT_PASSWORD`.  
+   (Advanced: If you change `DB_USER` to a non-root account, also configure the MySQL container to create that user with the matching password.)
 
 3. **Start the containers**
 
