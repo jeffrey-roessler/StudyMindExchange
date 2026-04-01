@@ -39,6 +39,9 @@ StudyMindExchange/
 │   └── User.php
 ├── views/                # PHP view templates
 │   ├── partials/         # Shared header and footer
+│   │   ├── header.view.php
+│   │   └── footer.view.php
+│   ├── error.view.php
 │   ├── home.view.php
 │   ├── login.view.php
 │   ├── register.view.php
@@ -94,7 +97,7 @@ StudyMindExchange/
 
    ```bash
    docker exec -i StudyMindExchange-Database \
-     mysql -u root -p"$(grep MYSQL_ROOT_PASSWORD .env | cut -d= -f2)" StudyMindExchange \
+     mysql -u root -p"$(grep MYSQL_ROOT_PASSWORD .env | cut -d= -f2)" "$(grep DB_NAME .env | cut -d= -f2)" \
      < sql/schema.sql
    ```
 
@@ -125,7 +128,7 @@ The application uses a front-controller pattern. All requests go through `public
 
 | Method | Path | Description |
 |--------|------|-------------|
-| GET/POST | `/` or `/home` | Home page (list of topics and posts) |
+| GET | `/` or `/home` | Home page (list of topics and posts) |
 | GET/POST | `/register` | User registration |
 | GET/POST | `/login` | User login |
 | GET | `/logout` | User logout |
