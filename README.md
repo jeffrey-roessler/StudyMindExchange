@@ -75,7 +75,7 @@ StudyMindExchange/
 1. **Clone the repository**
 
    ```bash
-   git clone https://github.com/hagemann-jeffrey/StudyMindExchange.git
+   git clone https://github.com/jeffrey-roessler/StudyMindExchange.git
    cd StudyMindExchange
    ```
 
